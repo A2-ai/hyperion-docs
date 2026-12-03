@@ -1,0 +1,84 @@
+---
+title: "Add a candidate effect to an SCM config"
+description: "Appends an effect to the SCM config's `effects`. Changes are saved immediately. An object input returns a reference to the same file, so calls can be piped with"
+sidebar:
+  label: "add_scm_effect"
+pagefind: true
+---
+
+## Description
+
+Appends an effect to the SCM config's `effects`.
+Changes are saved immediately. An object input returns a reference to the
+same file, so calls can be piped without refreshing the original object.
+
+
+
+
+
+
+## Usage
+
+```r
+add_scm_effect(
+  path,
+  name,
+  type = NULL,
+  initial = NULL,
+  fixed = NULL,
+  lower = NULL,
+  upper = NULL
+)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>Path to the SCM config (`<stem>scm.toml`), or an object from [`read_scm()`](../read_scm/).</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Effect to add: the name of its `$THETA` comment in the model, a vector of names, or an [`ScmEffect()`](../scmeffect/).</td>
+</tr>
+<tr>
+<td><code>type, initial, fixed, lower, upper</code></td>
+<td>Optional settings for the effect. See [`ScmEffect()`](../scmeffect/).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+Invisibly returns a file reference for object input, or the config
+path for path input.
+
+
+
+## Examples
+
+```r
+# Not run:
+config <- "model/nonmem/scm/run001scm.toml"
+add_scm_effect(config, "AGE_CL")
+add_scm_effect(config, "SEX_V", type = "categorical", lower = 0, upper = 5)
+read_scm(config)
+scm <- read_scm(config)
+scm |> add_scm_effect("WT_CL") |> update_scm_effect("WT_CL", initial = 0.5)
+scm # reads the saved changes without reassignment
+```
+
+
+## See Also
+
+[`update_scm_effect()`](../update_scm_effect/), [`remove_scm_effect()`](../remove_scm_effect/)
+
+

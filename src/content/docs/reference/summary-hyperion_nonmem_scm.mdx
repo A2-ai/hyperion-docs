@@ -1,0 +1,81 @@
+---
+title: "Summary method for hyperion_nonmem_scm objects"
+description: "Summarizes the results of an SCM process: the path the covariates took, the base, forward and final models, and each round with its candidates."
+sidebar:
+  label: "summary.hyperion_nonmem_scm"
+pagefind: true
+---
+
+## Description
+
+Summarizes the results of an SCM process: the path the covariates took,
+the base, forward and final models, and each round with its candidates.
+
+
+
+
+
+
+## Usage
+
+```r
+## S3 method for class 'hyperion_nonmem_scm'
+summary(
+  object,
+  round = NULL,
+  candidate = NULL,
+  long = FALSE,
+  timing = FALSE,
+  files = FALSE,
+  ...
+)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>A hyperion_nonmem_scm object</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>Round to show. Default `NULL` shows every round.</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td>Candidate to show. Default `NULL` shows every candidate.</td>
+</tr>
+<tr>
+<td><code>long, timing, files</code></td>
+<td>Logical, if TRUE adds estimates and attempts, fit times, or run files to the printed summary. Default is FALSE.</td>
+</tr>
+<tr>
+<td><code>...</code></td>
+<td>Additional arguments (currently unused)</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+A `hyperion_nonmem_scm_summary` S3 object
+
+
+
+## Examples
+
+```r
+# Not run:
+scm <- read_scm("model/nonmem/scm/run001scm.toml")
+summary(scm)
+summary(scm, round = "forward_round1", long = TRUE)
+```
+

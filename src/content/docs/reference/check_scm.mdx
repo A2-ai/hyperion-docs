@@ -1,0 +1,59 @@
+---
+title: "Check an SCM config"
+description: "Resolves an SCM config to its plan without writing or running anything."
+sidebar:
+  label: "check_scm"
+pagefind: true
+---
+
+## Description
+
+Resolves an SCM config to its plan without writing or running anything.
+
+
+
+
+
+
+## Usage
+
+```r
+check_scm(scm, num_rounds = NULL)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scm</code></td>
+<td>A `hyperion_nonmem_scm` object, or the path to the SCM config.</td>
+</tr>
+<tr>
+<td><code>num_rounds</code></td>
+<td>Number of rounds after which to pause. `NULL` uses the config's `num_rounds`; `0L` runs all rounds.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+A `hyperion_nonmem_scm_plan` S3 object.
+
+
+
+## Examples
+
+```r
+# Not run:
+scm <- read_scm("model/nonmem/scm/run001scm.toml")
+check_scm(scm)
+check_scm(scm, num_rounds = 2)
+```
+

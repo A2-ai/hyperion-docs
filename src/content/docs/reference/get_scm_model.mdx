@@ -1,0 +1,69 @@
+---
+title: "Get a model fitted by an SCM process"
+description: "Reads one of the models fitted by an SCM process as a `hyperion_nonmem_model` object, selected by round."
+sidebar:
+  label: "get_scm_model"
+pagefind: true
+---
+
+## Description
+
+Reads one of the models fitted by an SCM process as a
+`hyperion_nonmem_model` object, selected by round.
+
+
+
+
+
+
+## Usage
+
+```r
+get_scm_model(scm, round, candidate = NULL)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scm</code></td>
+<td>A `hyperion_nonmem_scm` object, or the path to the SCM config.</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>Fit to get: a selection round by name (`"forward_round1"`) or number, `"reference"`, `"forward_final"`, or `"final"`.</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td>Effect whose fit to get in a selection round. Default `NULL` returns the round's selected candidate.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+A `hyperion_nonmem_model` object. If the fit was retried, this is
+the retry that succeeded.
+
+
+
+## Examples
+
+```r
+# Not run:
+scm <- read_scm("model/nonmem/scm/run001scm.toml")
+final <- get_scm_model(scm, "final")
+summary(final)
+get_scm_model(scm, "forward_round2")                   # selected candidate
+get_scm_model(scm, "forward_round2", candidate = "WT_V")
+get_scm_model(scm, 2, candidate = "WT_V")              # the same
+get_scm_model(scm, "reference")
+```
+

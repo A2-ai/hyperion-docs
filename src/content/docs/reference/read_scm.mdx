@@ -1,0 +1,60 @@
+---
+title: "Read an SCM config"
+description: "Returns a reference to the config file. Printing, `$`, `[[` and `[` read the current file. Replacement assignments and the SCM editing functions validate and sa"
+sidebar:
+  label: "read_scm"
+pagefind: true
+---
+
+## Description
+
+Returns a reference to the config file. Printing, `$`, `[[` and `[` read
+the current file. Replacement assignments and the SCM editing functions
+validate and save changes immediately. Other references to the same file
+see those changes on their next access; no reread or reassignment is needed.
+`as.list()` returns a detached snapshot for inspection without file writes.
+Extracted values (such as `effects <- scm$covariates$effects`) are also
+detached; assign them back to `scm` to save edits made to those values.
+
+
+
+
+
+
+## Usage
+
+```r
+read_scm(path)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>Path to the SCM config (`<stem>scm.toml`).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+A `hyperion_nonmem_scm` S3 object. Candidate effects are under
+`covariates$effects`.
+
+
+
+## Examples
+
+```r
+# Not run:
+read_scm("model/nonmem/scm/run001scm.toml")
+```
+

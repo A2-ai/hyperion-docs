@@ -1,0 +1,97 @@
+---
+title: "Update the settings of an SCM config"
+description: "Overwrites the given settings in the SCM config and leaves the others unchanged. Changes are saved immediately for both path and object inputs."
+sidebar:
+  label: "update_scm_settings"
+pagefind: true
+---
+
+## Description
+
+Overwrites the given settings in the SCM config and leaves the others
+unchanged. Changes are saved immediately for both path and object inputs.
+
+
+
+
+
+
+## Usage
+
+```r
+update_scm_settings(
+  path,
+  direction = NULL,
+  forward_alpha = NULL,
+  backward_alpha = NULL,
+  max_retries = NULL,
+  retry_jitter = NULL,
+  num_rounds = NULL,
+  cov_step = NULL,
+  forward_final_cov_step = NULL,
+  final_cov_step = NULL
+)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>Path to the SCM config (`<stem>scm.toml`), or an object from [`read_scm()`](../read_scm/).</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>Phases to run: `"forward"`, `"backward"`, or both.</td>
+</tr>
+<tr>
+<td><code>forward_alpha, backward_alpha</code></td>
+<td>P-value thresholds for forward selection and backward elimination.</td>
+</tr>
+<tr>
+<td><code>max_retries</code></td>
+<td>Number of retries for a failed fit.</td>
+</tr>
+<tr>
+<td><code>retry_jitter</code></td>
+<td>Fraction by which a retry jitters its estimates.</td>
+</tr>
+<tr>
+<td><code>num_rounds</code></td>
+<td>Number of rounds after which to pause. `0` runs all rounds.</td>
+</tr>
+<tr>
+<td><code>cov_step</code></td>
+<td>Whether the generated models run `$COVARIANCE`.</td>
+</tr>
+<tr>
+<td><code>forward_final_cov_step, final_cov_step</code></td>
+<td>Whether the forward model and the final model are re-fitted with `$COVARIANCE` on.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+Invisibly returns a file reference for object input, or the config
+path for path input.
+
+
+
+## Examples
+
+```r
+# Not run:
+config <- "model/nonmem/scm/run001scm.toml"
+update_scm_settings(config, direction = "forward")
+update_scm_settings(config, forward_alpha = 0.01, num_rounds = 2)
+read_scm(config)
+```
+

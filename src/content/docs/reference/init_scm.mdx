@@ -1,0 +1,77 @@
+---
+title: "Initialize an SCM process for a model"
+description: "Writes a starter SCM config (`<stem>scm.toml`) and creates the SCM directory beside the model."
+sidebar:
+  label: "init_scm"
+pagefind: true
+---
+
+## Description
+
+Writes a starter SCM config (`<stem>scm.toml`) and creates the SCM
+directory beside the model.
+
+
+
+
+
+
+## Usage
+
+```r
+init_scm(model, effects = NULL, overwrite = FALSE)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td>Path to the initial model, or a `hyperion_nonmem_model` object.</td>
+</tr>
+<tr>
+<td><code>effects</code></td>
+<td>Candidate effects, each named by its `$THETA` comment in the model: a character vector of names, or a list of names, [`ScmEffect()`](../scmeffect/) objects, or lists of effect settings. Default `NULL` writes no effects.</td>
+</tr>
+<tr>
+<td><code>overwrite</code></td>
+<td>Whether to replace an existing config. Default `FALSE`.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+The path to the SCM config (invisible).
+
+
+
+## Examples
+
+```r
+# Not run:
+init_scm("model/nonmem/run001.mod", effects = c("WT_CL", "CRCL_CL"))
+
+init_scm(
+  "model/nonmem/run001.mod",
+  effects = list(
+    "WT_CL",
+    list(name = "SEX_V", type = "categorical", initial = 1, lower = 0, upper = 5)
+  ),
+  overwrite = TRUE
+)
+```
+
+
+## See Also
+
+[`read_scm()`](../read_scm/), [`add_scm_effect()`](../add_scm_effect/), [`remove_scm_effect()`](../remove_scm_effect/)
+
+

@@ -1,0 +1,77 @@
+---
+title: "SCM candidate effect"
+description: "Represents one candidate effect of an SCM config, named by its `$THETA` comment in the initial model."
+sidebar:
+  label: "ScmEffect"
+pagefind: true
+---
+
+## Description
+
+Represents one candidate effect of an SCM config, named by its `$THETA`
+comment in the initial model.
+
+
+
+
+
+
+## Usage
+
+```r
+ScmEffect(
+  name = character(0),
+  type = NULL,
+  initial = NULL,
+  fixed = NULL,
+  lower = NULL,
+  upper = NULL
+)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the effect's `$THETA` comment in the model (e.g., `"WT_CL"`).</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Effect type: `"continuous"` (the default) or `"categorical"`.</td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td>Initial estimate of the theta while the effect is tested.</td>
+</tr>
+<tr>
+<td><code>fixed</code></td>
+<td>Value the theta is fixed at while the effect is held out.</td>
+</tr>
+<tr>
+<td><code>lower, upper</code></td>
+<td>Bounds on the theta while the effect is tested.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+An `ScmEffect` object.
+
+
+
+## Examples
+
+```r
+# Not run:
+ScmEffect("SEX_V", type = "categorical", initial = 1, lower = 0, upper = 5)
+```
+

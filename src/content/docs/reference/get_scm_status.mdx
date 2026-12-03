@@ -1,0 +1,57 @@
+---
+title: "Get the status of an SCM process"
+description: "Reads where an SCM process stands now: the models fitted so far, each decided round, the open round fit by fit, and the state of the driver."
+sidebar:
+  label: "get_scm_status"
+pagefind: true
+---
+
+## Description
+
+Reads where an SCM process stands now: the models fitted so far, each
+decided round, the open round fit by fit, and the state of the driver.
+
+
+
+
+
+
+## Usage
+
+```r
+get_scm_status(scm)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scm</code></td>
+<td>A `hyperion_nonmem_scm` object, or the path to the SCM config.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+A `hyperion_nonmem_scm_status` S3 object holding the process
+record.
+
+
+
+## Examples
+
+```r
+# Not run:
+scm <- read_scm("model/nonmem/scm/run001scm.toml")
+get_scm_status(scm)
+get_scm_status("model/nonmem/scm/run001scm.toml")
+```
+

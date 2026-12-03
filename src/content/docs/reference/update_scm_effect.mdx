@@ -1,0 +1,81 @@
+---
+title: "Update a candidate effect in an SCM config"
+description: "Replaces the given settings on the named effect and leaves its other settings unchanged. Changes are saved immediately for both path and object inputs."
+sidebar:
+  label: "update_scm_effect"
+pagefind: true
+---
+
+## Description
+
+Replaces the given settings on the named effect and leaves its other
+settings unchanged. Changes are saved immediately for both path and
+object inputs.
+
+
+
+
+
+
+## Usage
+
+```r
+update_scm_effect(
+  path,
+  name,
+  type = NULL,
+  initial = NULL,
+  fixed = NULL,
+  lower = NULL,
+  upper = NULL
+)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>Path to the SCM config (`<stem>scm.toml`), or an object from [`read_scm()`](../read_scm/).</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Effect to update: its name, or an [`ScmEffect()`](../scmeffect/) that replaces it entirely.</td>
+</tr>
+<tr>
+<td><code>type, initial, fixed, lower, upper</code></td>
+<td>Optional settings for the effect. See [`ScmEffect()`](../scmeffect/).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+Invisibly returns a file reference for object input, or the config
+path for path input.
+
+
+
+## Examples
+
+```r
+# Not run:
+config <- "model/nonmem/scm/run001scm.toml"
+update_scm_effect(config, "WT_CL", initial = 0.5)
+update_scm_effect(config, ScmEffect("SEX_V", type = "categorical", lower = 0, upper = 5))
+read_scm(config)
+```
+
+
+## See Also
+
+[`add_scm_effect()`](../add_scm_effect/), [`remove_scm_effect()`](../remove_scm_effect/)
+
+

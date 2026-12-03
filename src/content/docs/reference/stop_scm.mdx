@@ -1,0 +1,54 @@
+---
+title: "Stop an SCM process"
+description: "Stops the driver of an SCM process and cancels its queued fits. Submit the config again with [`submit_scm_to_slurm()`](../submit_scm_to_slurm/) to resume."
+sidebar:
+  label: "stop_scm"
+pagefind: true
+---
+
+## Description
+
+Stops the driver of an SCM process and cancels its queued fits. Submit the
+config again with [`submit_scm_to_slurm()`](../submit_scm_to_slurm/) to resume.
+
+
+
+
+
+
+## Usage
+
+```r
+stop_scm(scm)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scm</code></td>
+<td>A `hyperion_nonmem_scm` object, or the path to the SCM config.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+`NULL`, after printing what was stopped and cancelled.
+
+
+
+## Examples
+
+```r
+# Not run:
+stop_scm("model/nonmem/scm/run001scm.toml")
+```
+

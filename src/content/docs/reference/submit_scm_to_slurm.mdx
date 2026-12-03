@@ -1,0 +1,109 @@
+---
+title: "Submit an SCM process to SLURM"
+description: "Queues the SCM driver as a SLURM job, which submits the model fits and waits for them. Submitting a paused or stopped process resumes it."
+sidebar:
+  label: "submit_scm_to_slurm"
+pagefind: true
+---
+
+## Description
+
+Queues the SCM driver as a SLURM job, which submits the model fits and
+waits for them. Submitting a paused or stopped process resumes it.
+
+
+
+
+
+
+## Usage
+
+```r
+submit_scm_to_slurm(
+  scm,
+  num_rounds = NULL,
+  partition = NULL,
+  driver_partition = NULL,
+  account = NULL,
+  max_concurrent = NULL,
+  shared_node = FALSE,
+  overwrite = FALSE,
+  verbose = FALSE,
+  allow_version_mismatch = FALSE
+)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scm</code></td>
+<td>A `hyperion_nonmem_scm` object, or the path to the SCM config.</td>
+</tr>
+<tr>
+<td><code>num_rounds</code></td>
+<td>Number of rounds after which to pause. `NULL` uses the config's `num_rounds`.</td>
+</tr>
+<tr>
+<td><code>partition</code></td>
+<td>SLURM partition for the model fits.</td>
+</tr>
+<tr>
+<td><code>driver_partition</code></td>
+<td>SLURM partition for the driver job.</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>SLURM account for the driver job and the model fits.</td>
+</tr>
+<tr>
+<td><code>max_concurrent</code></td>
+<td>Maximum number of fits running at once.</td>
+</tr>
+<tr>
+<td><code>shared_node</code></td>
+<td>Whether to run every fit on one whole node. Default `FALSE`.</td>
+</tr>
+<tr>
+<td><code>overwrite</code></td>
+<td>Whether to discard the existing SCM process and start over. Default `FALSE`.</td>
+</tr>
+<tr>
+<td><code>verbose</code></td>
+<td>Whether to include DEBUG logs in the driver's SLURM log. Default `FALSE`.</td>
+</tr>
+<tr>
+<td><code>allow_version_mismatch</code></td>
+<td>Whether to submit when the `pharos` on `PATH` is not the version hyperion expects. Default `FALSE`.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+Invisibly returns a list with `job_id`, `job_name`, `log` (the
+log path), `config` (the SCM config path), `warnings` and
+`discard_note` (`NULL` when no existing process was discarded).
+The driver's job id and log path are also printed.
+
+
+
+## Examples
+
+```r
+# Not run:
+scm <- read_scm("model/nonmem/scm/run001scm.toml")
+check_scm(scm)
+job <- submit_scm_to_slurm(scm, num_rounds = 2)
+job$job_id
+job$log
+submit_scm_to_slurm(scm, shared_node = TRUE, partition = "cpu2mem4gb")
+```
+

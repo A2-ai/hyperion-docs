@@ -1,0 +1,62 @@
+---
+title: "Get the lineage of the models fitted by an SCM process"
+description: "Builds the lineage tree of an SCM process's fits from its process record. Each fit is based on the model its round tested against and is tagged with its round."
+sidebar:
+  label: "get_scm_lineage"
+pagefind: true
+---
+
+## Description
+
+Builds the lineage tree of an SCM process's fits from its process record.
+Each fit is based on the model its round tested against and is tagged with
+its round.
+
+
+
+
+
+
+## Usage
+
+```r
+get_scm_lineage(scm)
+```
+
+## Arguments
+
+<div class="arg-table">
+<table>
+<thead>
+<tr><th>Argument</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scm</code></td>
+<td>A `hyperion_nonmem_scm` object, or the path to the SCM config.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+## Value
+
+A `hyperion_nonmem_tree` S3 object of the fits recorded so far.
+
+
+
+## Examples
+
+```r
+# Not run:
+scm <- read_scm("model/nonmem/scm/run001scm.toml")
+get_scm_lineage(scm)
+
+library(hyperion.tables)
+scm |>
+  get_scm_lineage() |>
+  apply_summary_spec(scm_summary_spec()) |>
+  make_summary_table()
+```
+

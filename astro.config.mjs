@@ -45,6 +45,13 @@ export default defineConfig({
           items: [
             { label: "hyperion_model", slug: "articles/hyperion_model" }
           ]
+        },
+        {
+          label: "Stepwise Covariate Modeling",
+          collapsed: true,
+          items: [
+            { label: "scm", slug: "articles/scm" }
+          ]
         }
       ]
     },
@@ -165,6 +172,26 @@ export default defineConfig({
             { label: "submit_model_to_slurm", slug: "reference/submit_model_to_slurm" },
             { label: "submit_model_to_sge", slug: "reference/submit_model_to_sge" },
             { label: "get_partition_info", slug: "reference/get_partition_info" }
+          ]
+        },
+        {
+          label: "Stepwise Covariate Modeling",
+          collapsed: true,
+          items: [
+            { label: "init_scm", slug: "reference/init_scm" },
+            { label: "read_scm", slug: "reference/read_scm" },
+            { label: "update_scm_settings", slug: "reference/update_scm_settings" },
+            { label: "ScmEffect", slug: "reference/scmeffect" },
+            { label: "add_scm_effect", slug: "reference/add_scm_effect" },
+            { label: "update_scm_effect", slug: "reference/update_scm_effect" },
+            { label: "remove_scm_effect", slug: "reference/remove_scm_effect" },
+            { label: "check_scm", slug: "reference/check_scm" },
+            { label: "submit_scm_to_slurm", slug: "reference/submit_scm_to_slurm" },
+            { label: "get_scm_status", slug: "reference/get_scm_status" },
+            { label: "summary.hyperion_nonmem_scm", slug: "reference/summary-hyperion_nonmem_scm" },
+            { label: "get_scm_model", slug: "reference/get_scm_model" },
+            { label: "get_scm_lineage", slug: "reference/get_scm_lineage" },
+            { label: "stop_scm", slug: "reference/stop_scm" }
           ]
         }
       ]
